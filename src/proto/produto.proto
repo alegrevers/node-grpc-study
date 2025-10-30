@@ -1,0 +1,53 @@
+syntax = "proto3";
+
+package produto;
+
+service ProdutoService {
+  rpc Criar(CriarProdutoRequest) returns (ProdutoResponse);
+  rpc Obter(ObterProdutoRequest) returns (ProdutoResponse);
+  rpc Listar(ListarProdutosRequest) returns (ListarProdutosResponse);
+  rpc ReduzirEstoque(ReduzirEstoqueRequest) returns (ProdutoResponse);
+  rpc Deletar(DeletarProdutoRequest) returns (DeletarProdutoResponse);
+}
+
+message CriarProdutoRequest {
+  string nome = 1;
+  double preco = 2;
+  int32 estoque = 3;
+  string categoria = 4;
+}
+
+message ObterProdutoRequest {
+  string id = 1;
+}
+
+message ListarProdutosRequest {
+  string categoria = 1;
+}
+
+message ListarProdutosResponse {
+  repeated ProdutoResponse produtos = 1;
+}
+
+message ReduzirEstoqueRequest {
+  string produtoId = 1;
+  int32 quantidade = 2;
+}
+
+message DeletarProdutoRequest {
+  string id = 1;
+}
+
+message DeletarProdutoResponse {
+  bool sucesso = 1;
+  string mensagem = 2;
+}
+
+message ProdutoResponse {
+  string id = 1;
+  string nome = 2;
+  double preco = 3;
+  int32 estoque = 4;
+  string categoria = 5;
+  string criadoEm = 6;
+}

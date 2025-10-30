@@ -1,0 +1,20 @@
+{
+  "name": "grpc-api-solid",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node src/index.js",
+    "test": "node --test src/**/*.test.js",
+    "test:integration": "node --test src/integration/**/*.test.js",
+    "seed": "node src/seed.js"
+  },
+  "dependencies": {
+    "@grpc/grpc-js": "^1.9.0",
+    "@grpc/proto-loader": "^0.7.0",
+    "pg": "^8.11.0",
+    "mongodb": "^6.3.0",
+    "uuid": "^9.0.0",
+    "dotenv": "^16.3.1"
+  },
+  "devDependencies": {}
+}
